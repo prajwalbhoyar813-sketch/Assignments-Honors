@@ -6,7 +6,6 @@ from part_c_numpy_numba import run_vectorized_engine
 from part_d_storage_viz import run_storage_and_visualization
 from part_e_pyspark_dl import run_pyspark_and_dl
 
-
 def main():
     print("=== Step 0: Generating Synthetic CPG Dataset ===")
     sku_path, store_path, sales_path = generate_cpg_dataset("output")
@@ -18,7 +17,6 @@ def main():
     joined_csv = os.path.join("output", "joined_shelf_panel.csv")
     merged_df.to_csv(joined_csv, index=False)
     print(f"Merged rows: {len(merged_df)}, Top Category Summary rows: {len(summaries['category_summary'])}")
-
     print("\n=== Part B: Patsy, Statsmodels OLS/ARIMA & Sklearn Pipeline ===")
     stats_res = run_econometric_and_ml_models(merged_df)
     print(f"OLS R2: {stats_res['ols_r2']:.3f} | Cannibalization Coef: {stats_res['cannibalization_coef']:.3f}")
@@ -29,7 +27,6 @@ def main():
     vec_res = run_vectorized_engine(merged_df)
     print(f"Zero-copy rolling view verified: {vec_res['zero_copy_verified']}")
     print(f"Mean Numba Utility: {vec_res['mean_numba_utility']:.3f} | Cross-Cannibalization: {vec_res['mean_cross_cannibalization']:.3f}")
-
     print("\n=== Part D: Structured Arrays, @njit, Memmap/HDF5 & Plots ===")
     storage_res = run_storage_and_visualization(merged_df, "output")
     print(f"Saved Memmap: {storage_res['memmap_path']} | HDF5: {storage_res['h5_path']}")
@@ -40,7 +37,6 @@ def main():
     print(f"Built Wheel: {dl_res['wheel_path']} | Audited Invalid Rows: {dl_res['invalid_records_audited']}")
     print(f"Catalyst Plan Preview: {dl_res['catalyst_plan_snippet'].splitlines()[0]}")
     print(f"PyTorch Final Training MSE: {dl_res['dl_final_mse']:.3f}")
-
 
 if __name__ == "__main__":
     main()
