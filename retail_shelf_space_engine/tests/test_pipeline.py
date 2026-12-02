@@ -7,7 +7,6 @@ from part_b_stats_ml import run_econometric_and_ml_models
 from part_c_numpy_numba import run_vectorized_engine
 from part_d_storage_viz import parallel_shelf_profit_sim, run_storage_and_visualization
 
-
 @pytest.fixture(scope="module")
 def sample_data(tmp_path_factory):
     out_dir = str(tmp_path_factory.mktemp("cpg_data"))
@@ -16,37 +15,30 @@ def sample_data(tmp_path_factory):
     merged_df = wrangler.build_analytical_table()
     return merged_df, out_dir
 
-
 def test_part_a_custom_exception():
     with pytest.raises(ShelfDataError):
         DataLoaderFactory.get_loader("non_existent_file.csv")
 
-
 def test_part_b_econometrics(sample_data):
     merged_df, _ = sample_data
     res = run_econometric_and_ml_models(merged_df)
-    assert res["cannibalization_coef"] < 0  # Competitor facings must reduce own sales
+    assert res["cannibalization_coef"] < 0  
     assert res["ml_test_r2"] > 0.75
-
 
 def test_part_c_vectorization(sample_data):
     merged_df, _ = sample_data
     res = run_vectorized_engine(merged_df)
     assert res["zero_copy_verified"] is True
 
-
 def test_part_d_storage_and_benchmark(sample_data):
     merged_df, out_dir = sample_data
     res = run_storage_and_visualization(merged_df, out_dir)
     assert res["mean_sim_profit"] > 0
-
-    # Benchmark parallel @njit kernel execution speed
     f = merged_df["shelf_facings"].values.astype(np.float64)
     cf = merged_df["competitor_facings"].values.astype(np.float64)
     p = merged_df["price"].values.astype(np.float64)
     c = merged_df["unit_cost"].values.astype(np.float64)
-
-    _ = parallel_shelf_profit_sim(f, cf, p, c)  # Warmup JIT
+    _ = parallel_shelf_profit_sim(f, cf, p, c)  
     t0 = time.perf_counter()
     _ = parallel_shelf_profit_sim(f, cf, p, c)
     elapsed = time.perf_counter() - t0
