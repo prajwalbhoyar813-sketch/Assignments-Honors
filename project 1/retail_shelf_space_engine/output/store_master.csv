@@ -1,9 +1,0 @@
-store_id,region,store_sqft,total_shelf_slots
-ST_01,North,1812,106
-ST_02,South,3791,86
-ST_03,West,3015,111
-ST_04,East,1800,101
-ST_05,North,2205,65
-ST_06,South,3342,118
-ST_07,West,4075,105
-ST_08,East,4011,107
