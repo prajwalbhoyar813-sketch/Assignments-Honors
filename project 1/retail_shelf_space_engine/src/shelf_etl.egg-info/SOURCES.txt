@@ -1,0 +1,9 @@
+README.md
+setup.py
+src/shelf_etl/__init__.py
+src/shelf_etl/etl_audit.py
+src/shelf_etl.egg-info/PKG-INFO
+src/shelf_etl.egg-info/SOURCES.txt
+src/shelf_etl.egg-info/dependency_links.txt
+src/shelf_etl.egg-info/top_level.txt
+tests/test_pipeline.py
